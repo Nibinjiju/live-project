@@ -21,8 +21,3 @@ test('10.  Login with valid credentials -> Logout', async ({ page }) => {
     await logoutPage.verifyIfUserIsLoggedOut()
 
 })
-
-
-// intitliasze git : git init 
-// to check status : git status (which all code we need to push to git)
-//

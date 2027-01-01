@@ -61,7 +61,7 @@ export class PurchasePage {
 
         await this.cartButton.click()
 
-        const productRow = this.cartProductRows.filter({ hasText: productName })
+        const productRow = this.cartProductRows.filter({ hasText: productName }).first()
         await expect(productRow).toBeVisible()
         await expect(this.cartTotal).toHaveText(/^\d+$/)
      
@@ -107,7 +107,7 @@ export class PurchasePage {
 
     }
 
-    /*async clearCart() {
+    async clearCart() {
     await this.cartButton.click()
 
     const rows = this.page.locator('#tbodyid tr')
@@ -117,5 +117,5 @@ export class PurchasePage {
     }
 
     await expect(rows).toHaveCount(0)
-}*/
+}
 }

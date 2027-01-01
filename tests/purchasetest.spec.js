@@ -21,7 +21,8 @@ test.beforeEach(async ({ page }) => {
 test('8. Login -> Phones-> Add to Cart -> Add details -> Purchase', async ({ page }) => {
 
     const purchasePage = new PurchasePage(page)
-
+     
+    await purchasePage.clearCart()
     await purchasePage.selectProductViaCategory('Phones', 'Iphone 6 32gb')
     await purchasePage.verifyDetailsOfProduct('Iphone 6 32gb', 't comes with 1GB of RAM')
     await purchasePage.addToCartAndAcceptAlert('Product added.')
@@ -40,6 +41,7 @@ test('9. Login -> Monitor-> Add to Cart -> Add details -> Purchase', async ({ pa
 
     const purchasePage = new PurchasePage(page)
 
+    await purchasePage.clearCart()
     await purchasePage.selectProductViaCategory('Monitors', 'Apple monitor 24')
     await purchasePage.verifyDetailsOfProduct('Apple monitor 24', 'LED Cinema Display features a 27-inch glossy ')
     await purchasePage.addToCartAndAcceptAlert('Product added.')
